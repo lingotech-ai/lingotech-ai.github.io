@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LingoTech - Master English Effortlessly</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #1a0033 0%, #2d1b4e 50%, #1a0033 100%);
+            color: white;
+        }
+
+        /* Canvas for graph background */
+        #graphCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(26, 0, 51, 0.8);
+            backdrop-filter: blur(10px);
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: fadeInLeft 1s ease;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                transform: translateX(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #8b2fc9, #d4af37);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 4px 20px rgba(139, 47, 201, 0.5);
+            animation: logoGlow 2s infinite alternate;
+        }
+
+        @keyframes logoGlow {
+            0% {
+                box-shadow: 0 4px 20px rgba(139, 47, 201, 0.5);
+            }
+            100% {
+                box-shadow: 0 4px 30px rgba(212, 175, 55, 0.8);
+            }
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #d4af37, #8b2fc9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-link {
+            color: #d4af37;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(139, 47, 201, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .nav-link:hover::before {
+            left: 100%;
+        }
+
+        .nav-link:hover {
+            color: #ffd700;
+            transform: translateY(-2px);
+        }
+
+        /* Main Section */
+        main {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 50px 80px;
+            z-index: 10;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+        }
+
+        .hero-title {
+            font-size: 80px;
+            font-weight: 900;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #ffd700, #8b2fc9, #ffd700);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite, fadeInUp 1s ease;
+            line-height: 1.2;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .tagline {
+            font-size: 32px;
+            color: #ffd700;
+            font-weight: 300;
+            letter-spacing: 2px;
+            animation: fadeInUp 1s ease 0.3s backwards;
+            position: relative;
+            display: inline-block;
+        }
+
+        .tagline::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ffd700, transparent);
+            animation: expandLine 2s ease 1.5s forwards;
+        }
+
+        @keyframes expandLine {
+            to {
+                width: 100%;
+            }
+        }
+
+        /* Footer */
+        footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            padding: 20px 50px;
+            background: rgba(26, 0, 51, 0.9);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            z-index: 1000;
+            border-top: 1px solid rgba(139, 47, 201, 0.3);
+            animation: slideUp 0.8s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #d4af37;
+            font-size: 16px;
+        }
+
+        .address::before {
+            content: '📍';
+            animation: pulse 2s infinite;
+        }
+
+        .email {
+            color: #d4af37;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .email:hover {
+            color: #ffd700;
+            text-decoration: underline;
+        }
+
+        .email::before {
+            content: '✉️';
+            margin-right: 8px;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        .copyright {
+            color: rgba(212, 175, 55, 0.8);
+            font-size: 14px;
+        }
+
+        /* Career Page Styles */
+        .career-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a0033 0%, #2d1b4e 50%, #1a0033 100%);
+            z-index: 2000;
+            overflow-y: auto;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .career-page.active {
+            display: block;
+        }
+
+        .job-detail {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a0033 0%, #2d1b4e 50%, #1a0033 100%);
+            z-index: 2001;
+            overflow-y: auto;
+            animation: fadeIn 0.5s ease;
+            padding: 120px 50px 100px;
+        }
+
+        .job-detail.active {
+            display: block;
+        }
+
+        .job-detail-content {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(139, 47, 201, 0.05);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 50px;
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .job-detail-title {
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffd700, #8b2fc9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+        }
+
+        .job-detail-content p {
+            color: #e0e0e0;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .job-detail-content strong {
+            color: #ffd700;
+            font-weight: 600;
+        }
+
+        .job-detail-content h3 {
+            color: #d4af37;
+            font-size: 24px;
+            margin: 30px 0 15px 0;
+            font-weight: 700;
+        }
+
+        .job-detail-content ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 20px 0;
+        }
+
+        .job-detail-content li {
+            color: #e0e0e0;
+            line-height: 1.8;
+            margin-bottom: 12px;
+            padding-left: 30px;
+            position: relative;
+            font-size: 16px;
+        }
+
+        .job-detail-content li::before {
+            content: '▹';
+            color: #ffd700;
+            position: absolute;
+            left: 0;
+            font-size: 20px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .career-header {
+            padding: 120px 50px 40px;
+            text-align: center;
+        }
+
+        .career-title {
+            font-size: 60px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffd700, #8b2fc9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        .career-subtitle {
+            font-size: 24px;
+            color: #d4af37;
+            margin-bottom: 60px;
+        }
+
+        .positions-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 50px 100px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .position-card {
+            background: rgba(139, 47, 201, 0.1);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .position-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+        }
+
+        .position-card:hover::before {
+            left: 100%;
+        }
+
+        .position-card:hover {
+            transform: translateY(-10px);
+            border-color: #ffd700;
+            box-shadow: 0 10px 40px rgba(139, 47, 201, 0.4);
+        }
+
+        .position-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .position-type {
+            color: #d4af37;
+            font-size: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 30px;
+            right: 50px;
+            background: linear-gradient(135deg, #8b2fc9, #d4af37);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 2001;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .apply-section {
+            background: rgba(139, 47, 201, 0.2);
+            border: 2px solid #ffd700;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .apply-section h3 {
+            margin-top: 0 !important;
+        }
+
+        .apply-email {
+            color: #ffd700;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .apply-email:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            .hero-title {
+                font-size: 48px;
+            }
+
+            .tagline {
+                font-size: 20px;
+            }
+
+            main {
+                padding: 100px 20px 60px;
+            }
+
+            footer {
+                padding: 20px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        /* Glow effect on hover */
+        .hero-content:hover .hero-title {
+            animation: gradientShift 1.5s ease infinite, glow 1s ease;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            }
+            50% {
+                text-shadow: 0 0 30px rgba(139, 47, 201, 0.8), 0 0 40px rgba(255, 215, 0, 0.6);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Canvas for animated graph background -->
+    <canvas id="graphCanvas"></canvas>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <div class="logo">LT</div>
+            <div class="logo-text">LingoTech</div>
+        </div>
+        <a href="#" class="nav-link" id="careerLink">Careers</a>
+    </header>
+
+    <!-- Main Section -->
+    <main>
+        <div class="hero-content">
+            <h1 class="hero-title">LingoTech</h1>
+            <p class="tagline">Master English Effortlessly</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-item address">Mountain View, CA, USA</div>
+            <a href="mailto:lingotechir@gmail.com" class="footer-item email">lingotechir@gmail.com</a>
+            <div class="copyright">© 2025 LingoTech. All Rights Reserved.</div>
+        </div>
+    </footer>
+
+    <!-- Career Page -->
+    <div class="career-page" id="careerPage">
+        <button class="back-btn" id="backBtn">← Back to Home</button>
+        <div class="career-header">
+            <h1 class="career-title">Join Our Team</h1>
+            <p class="career-subtitle">Explore exciting internship opportunities at LingoTech</p>
+        </div>
+        <div class="positions-container">
+            <div class="position-card">
+                <h3 class="position-title">Data Scientist Intern</h3>
+                <p class="position-type">Internship • Remote/Hybrid</p>
+            </div>
+            <div class="position-card">
+                <h3 class="position-title">AI Engineer Intern</h3>
+                <p class="position-type">Internship • Remote/Hybrid</p>
+            </div>
+            <div class="position-card">
+                <h3 class="position-title">Frontend Developer Intern</h3>
+                <p class="position-type">Internship • Remote/Hybrid</p>
+            </div>
+            <div class="position-card">
+                <h3 class="position-title">Backend Developer Intern</h3>
+                <p class="position-type">Internship • Remote/Hybrid</p>
+            </div>
+            <div class="position-card">
+                <h3 class="position-title">Graphic Designer Intern</h3>
+                <p class="position-type">Internship • Remote/Hybrid</p>
+            </div>
+            <div class="position-card">
+                <h3 class="position-title">AI Image/Video Creator Intern</h3>
+                <p class="position-type">Internship • Remote/Hybrid</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Job Detail Pages -->
+    <div class="job-detail" id="jobDetail">
+        <button class="back-btn" id="backToCareerBtn">← Back to Careers</button>
+        <div class="job-detail-content" id="jobDetailContent">
+            <!-- Content will be dynamically inserted here -->
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('graphCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let mouseX = canvas.width / 2;
+        let mouseY = canvas.height / 2;
+        
+        // Create graph nodes
+        class Node {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.radius = 3;
+            }
+            
+            update() {
+                // Continuous movement
+                this.x += this.vx;
+                this.y += this.vy;
+                
+                // Bounce off edges
+                if (this.x < 0 || this.x > canvas.width) {
+                    this.vx *= -1;
+                    this.x = Math.max(0, Math.min(canvas.width, this.x));
+                }
+                if (this.y < 0 || this.y > canvas.height) {
+                    this.vy *= -1;
+                    this.y = Math.max(0, Math.min(canvas.height, this.y));
+                }
+                
+                // Calculate distance from mouse
+                const dx = mouseX - this.x;
+                const dy = mouseY - this.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                const maxDistance = 150;
+                
+                if (distance < maxDistance) {
+                    // Push away from mouse
+                    const force = (maxDistance - distance) / maxDistance;
+                    const angle = Math.atan2(dy, dx);
+                    this.vx -= Math.cos(angle) * force * 0.5;
+                    this.vy -= Math.sin(angle) * force * 0.5;
+                }
+                
+                // Limit speed
+                const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+                const maxSpeed = 2;
+                if (speed > maxSpeed) {
+                    this.vx = (this.vx / speed) * maxSpeed;
+                    this.vy = (this.vy / speed) * maxSpeed;
+                }
+            }
+            
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(212, 175, 55, 0.8)';
+                ctx.fill();
+                
+                // Add glow
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = 'rgba(212, 175, 55, 0.5)';
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+        }
+        
+        // Create random nodes
+        const nodes = [];
+        const nodeCount = 60;
+        
+        for (let i = 0; i < nodeCount; i++) {
+            nodes.push(new Node(
+                Math.random() * canvas.width,
+                Math.random() * canvas.height
+            ));
+        }
+        
+        // Mouse tracking
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+        
+        // Animation loop
+        function animate() {
+            ctx.fillStyle = 'rgba(26, 0, 51, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Update and draw nodes
+            nodes.forEach(node => {
+                node.update();
+                node.draw();
+            });
+            
+            // Draw connections
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const dx = nodes[i].x - nodes[j].x;
+                    const dy = nodes[i].y - nodes[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < 150) {
+                        const opacity = 1 - (distance / 150);
+                        ctx.beginPath();
+                        ctx.moveTo(nodes[i].x, nodes[i].y);
+                        ctx.lineTo(nodes[j].x, nodes[j].y);
+                        
+                        // Alternate between purple and yellow
+                        const gradient = ctx.createLinearGradient(
+                            nodes[i].x, nodes[i].y,
+                            nodes[j].x, nodes[j].y
+                        );
+                        gradient.addColorStop(0, `rgba(139, 47, 201, ${opacity * 0.4})`);
+                        gradient.addColorStop(1, `rgba(212, 175, 55, ${opacity * 0.4})`);
+                        
+                        ctx.strokeStyle = gradient;
+                        ctx.lineWidth = 1.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+            
+            requestAnimationFrame(animate);
+        }
+        
+        animate();
+        
+        // Resize handler
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Career page navigation
+        const careerLink = document.getElementById('careerLink');
+        const careerPage = document.getElementById('careerPage');
+        const backBtn = document.getElementById('backBtn');
+
+        careerLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            careerPage.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        backBtn.addEventListener('click', () => {
+            careerPage.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Job descriptions
+        const jobDescriptions = {
+            'Data Scientist Intern': `
+                <h1 class="job-detail-title">Data Scientist Intern</h1>
+                <p>At <strong>LingoTech</strong>, we are passionate about transforming data into actionable insights. We work on innovative projects that blend technology, analytics, and automation to solve real-world problems. If you love turning raw data into meaningful stories, this is the place for you!</p>
+                
+                <h3>What You'll Do:</h3>
+                <ul>
+                    <li>Collect, clean, and analyze large datasets from various sources, including social media platforms.</li>
+                    <li>Build and maintain automated <strong>web scraping</strong> pipelines to gather structured and unstructured data.</li>
+                    <li>Work with <strong>Telegram APIs</strong> to collect and analyze data from public channels and groups.</li>
+                    <li>Apply statistical analysis and machine learning techniques to extract insights and support business decisions.</li>
+                    <li>Collaborate with the team to design dashboards, visualizations, and reports.</li>
+                    <li>Explore new ways to leverage data for product innovation and optimization.</li>
+                </ul>
+
+                <h3>What We're Looking For:</h3>
+                <ul>
+                    <li>Current student or recent graduate in Computer Science, Data Science, Statistics, or related fields.</li>
+                    <li>Proficiency in Python and familiarity with libraries such as Pandas, NumPy, BeautifulSoup, or Scrapy.</li>
+                    <li>Basic understanding of APIs, particularly <strong>Telegram Bot or Client APIs</strong>.</li>
+                    <li>Interest in machine learning, data analysis, and data visualization.</li>
+                    <li>Strong problem-solving skills and curiosity for learning new technologies.</li>
+                    <li>Ability to work independently and in a collaborative team environment.</li>
+                </ul>
+
+                <h3>Nice to Have:</h3>
+                <ul>
+                    <li>Experience with NLP, social media analytics, or chatbot data.</li>
+                    <li>Knowledge of database systems (SQL / NoSQL) and cloud platforms.</li>
+                </ul>
+
+                <h3>What You'll Gain:</h3>
+                <ul>
+                    <li>Hands-on experience with real-world datasets and advanced data analytics tools.</li>
+                    <li>Exposure to automation using web scraping and Telegram APIs.</li>
+                    <li>Opportunity to contribute to impactful projects and learn from experienced data scientists.</li>
+                    <li>A dynamic, collaborative, and fun work environment.</li>
+                </ul>
+
+                <div class="apply-section">
+                    <h3>How to Apply:</h3>
+                    <p>Send your resume to <a href="mailto:lingotechir@gmail.com" class="apply-email">lingotechir@gmail.com</a> with the subject line: <strong>"Data Scientist Intern"</strong></p>
+                </div>
+            `,
+            'AI Engineer Intern': `
+                <h1 class="job-detail-title">AI Engineer Intern</h1>
+                <p>At <strong>LingoTech</strong>, we are on a mission to leverage cutting-edge AI to create intelligent solutions that solve real-world problems. Join us to build and experiment with AI models that power innovative products and automation.</p>
+                
+                <h3>What You'll Do:</h3>
+                <ul>
+                    <li>Assist in designing, training, and deploying <strong>machine learning and deep learning models</strong>.</li>
+                    <li>Work with structured and unstructured datasets to extract meaningful insights.</li>
+                    <li>Implement AI solutions using <strong>Python, PyTorch, TensorFlow, or other frameworks</strong>.</li>
+                    <li>Explore <strong>NLP, computer vision, or recommendation systems</strong> for real-world applications.</li>
+                    <li>Collaborate with the team to integrate AI models into products and workflows.</li>
+                    <li>Experiment with <strong>Telegram APIs, web scraping, or other data pipelines</strong> to support AI projects.</li>
+                </ul>
+
+                <h3>What We're Looking For:</h3>
+                <ul>
+                    <li>Current student or recent graduate in Computer Science, AI, Data Science, or related fields.</li>
+                    <li>Strong programming skills in Python and familiarity with AI/ML libraries.</li>
+                    <li>Knowledge of machine learning algorithms and model evaluation techniques.</li>
+                    <li>Interest in NLP, computer vision, or deep learning applications.</li>
+                    <li>Curiosity, problem-solving skills, and eagerness to learn advanced AI concepts.</li>
+                    <li>Ability to work independently and collaboratively in a fast-paced environment.</li>
+                </ul>
+
+                <h3>Nice to Have:</h3>
+                <ul>
+                    <li>Experience with cloud platforms (AWS, GCP, Azure) or GPUs for training models.</li>
+                    <li>Knowledge of web scraping and API integrations for AI data pipelines.</li>
+                    <li>Experience with version control (Git) and software development best practices.</li>
+                </ul>
+
+                <h3>What You'll Gain:</h3>
+                <ul>
+                    <li>Hands-on experience building and deploying AI models in real projects.</li>
+                    <li>Exposure to cutting-edge AI tools and technologies.</li>
+                    <li>Opportunity to work with a dynamic, innovative team.</li>
+                    <li>Mentorship and learning opportunities from experienced AI engineers.</li>
+                </ul>
+
+                <div class="apply-section">
+                    <h3>How to Apply:</h3>
+                    <p>Send your resume to <a href="mailto:lingotechir@gmail.com" class="apply-email">lingotechir@gmail.com</a> with the subject line: <strong>"AI Engineer Intern"</strong></p>
+                </div>
+            `,
+            'Frontend Developer Intern': `
+                <h1 class="job-detail-title">Frontend Developer Intern</h1>
+                <p>At <strong>LingoTech</strong>, we build intuitive and interactive web applications that make complex data and AI solutions accessible to users. Join our team to craft seamless user experiences and contribute to real-world projects.</p>
+                
+                <h3>What You'll Do:</h3>
+                <ul>
+                    <li>Develop responsive and interactive web interfaces using <strong>HTML, CSS, JavaScript, and modern frameworks</strong> (React, Vue, or Angular).</li>
+                    <li>Collaborate with designers and backend developers to implement UI/UX designs.</li>
+                    <li>Optimize web applications for performance, accessibility, and mobile responsiveness.</li>
+                    <li>Integrate <strong>APIs</strong> (including Telegram APIs or other data sources) into frontend applications.</li>
+                    <li>Participate in code reviews, testing, and iterative improvement of web features.</li>
+                    <li>Contribute to building <strong>dynamic dashboards and data visualizations</strong>.</li>
+                </ul>
+
+                <h3>What We're Looking For:</h3>
+                <ul>
+                    <li>Current student or recent graduate in Computer Science, Software Engineering, or related fields.</li>
+                    <li>Proficiency in HTML, CSS, and JavaScript.</li>
+                    <li>Familiarity with modern frontend frameworks (React, Vue, or Angular).</li>
+                    <li>Understanding of responsive design, web performance, and browser compatibility.</li>
+                    <li>Interest in building interactive dashboards, data-driven applications, or AI-powered tools.</li>
+                    <li>Strong problem-solving skills, attention to detail, and eagerness to learn.</li>
+                </ul>
+
+                <h3>Nice to Have:</h3>
+                <ul>
+                    <li>Experience with <strong>API integrations</strong>, including RESTful APIs or Telegram APIs.</li>
+                    <li>Knowledge of version control (Git) and collaborative development workflows.</li>
+                    <li>Basic understanding of backend technologies and database integration.</li>
+                </ul>
+
+                <h3>What You'll Gain:</h3>
+                <ul>
+                    <li>Hands-on experience building real-world web applications.</li>
+                    <li>Exposure to interactive dashboards and AI-powered frontend projects.</li>
+                    <li>Opportunity to learn from experienced developers in a collaborative environment.</li>
+                    <li>Mentorship and professional growth in frontend development.</li>
+                </ul>
+
+                <div class="apply-section">
+                    <h3>How to Apply:</h3>
+                    <p>Send your resume to <a href="mailto:lingotechir@gmail.com" class="apply-email">lingotechir@gmail.com</a> with the subject line: <strong>"Frontend Developer Intern"</strong></p>
+                </div>
+            `,
+            'Backend Developer Intern': `
+                <h1 class="job-detail-title">Backend Developer Intern</h1>
+                <p>At <strong>LingoTech</strong>, we build robust, scalable, and efficient backend systems that power our AI and web applications. Join our team to work on real-world projects, develop your backend skills, and contribute to cutting-edge technology solutions.</p>
+                
+                <h3>What You'll Do:</h3>
+                <ul>
+                    <li>Develop and maintain server-side applications, APIs, and databases.</li>
+                    <li>Work with <strong>Python, Node.js, or other backend technologies</strong> to implement business logic.</li>
+                    <li>Design and optimize <strong>RESTful APIs</strong> and data pipelines, including integrations with <strong>Telegram APIs</strong> or other external services.</li>
+                    <li>Ensure scalability, security, and reliability of backend systems.</li>
+                    <li>Collaborate with frontend developers to integrate APIs and deliver seamless user experiences.</li>
+                    <li>Participate in code reviews, testing, and performance tuning.</li>
+                </ul>
+
+                <h3>What We're Looking For:</h3>
+                <ul>
+                    <li>Current student or recent graduate in Computer Science, Software Engineering, or related fields.</li>
+                    <li>Proficiency in at least one backend language: Python, Node.js, Java, or similar.</li>
+                    <li>Understanding of databases (SQL and/or NoSQL) and data modeling.</li>
+                    <li>Familiarity with API design, web services, and server-side frameworks.</li>
+                    <li>Interest in building scalable, high-performance systems.</li>
+                    <li>Strong problem-solving skills, curiosity, and willingness to learn.</li>
+                </ul>
+
+                <h3>Nice to Have:</h3>
+                <ul>
+                    <li>Experience with <strong>API integrations</strong>, including Telegram APIs or other external services.</li>
+                    <li>Knowledge of cloud platforms (AWS, GCP, Azure) and containerization (Docker).</li>
+                    <li>Familiarity with version control (Git) and collaborative development workflows.</li>
+                </ul>
+
+                <h3>What You'll Gain:</h3>
+                <ul>
+                    <li>Hands-on experience building backend systems for real-world applications.</li>
+                    <li>Exposure to API development, data pipelines, and system optimization.</li>
+                    <li>Mentorship from experienced backend engineers.</li>
+                    <li>Opportunity to contribute to impactful projects in a dynamic, innovative environment.</li>
+                </ul>
+
+                <div class="apply-section">
+                    <h3>How to Apply:</h3>
+                    <p>Send your resume to <a href="mailto:lingotechir@gmail.com" class="apply-email">lingotechir@gmail.com</a> with the subject line: <strong>"Backend Developer Intern"</strong></p>
+                </div>
+            `,
+            'Graphic Designer Intern': `
+                <h1 class="job-detail-title">Graphic Designer Intern</h1>
+                <p>At <strong>LingoTech</strong>, we bring creativity to technology. Our products and content rely on strong visual storytelling to engage users and communicate complex ideas clearly. Join us to shape the visual identity of innovative projects and make an impact with your designs.</p>
+                
+                <h3>What You'll Do:</h3>
+                <ul>
+                    <li>Create visually appealing graphics for web, social media, and marketing materials.</li>
+                    <li>Design UI/UX elements for web and mobile applications.</li>
+                    <li>Collaborate with developers, marketers, and product teams to deliver cohesive visual experiences.</li>
+                    <li>Assist in branding, illustration, and digital content creation.</li>
+                    <li>Support <strong>data visualization design</strong>, making complex information easy to understand.</li>
+                    <li>Participate in brainstorming sessions and contribute creative ideas.</li>
+                </ul>
+
+                <h3>What We're Looking For:</h3>
+                <ul>
+                    <li>Current student or recent graduate in Graphic Design, Visual Communication, or related fields.</li>
+                    <li>Proficiency in design software such as <strong>Adobe Photoshop, Illustrator, Figma, or Canva</strong>.</li>
+                    <li>Understanding of color theory, typography, and composition.</li>
+                    <li>Creativity, attention to detail, and a strong visual sense.</li>
+                    <li>Ability to work collaboratively and accept constructive feedback.</li>
+                </ul>
+
+                <h3>Nice to Have:</h3>
+                <ul>
+                    <li>Experience designing UI/UX for web or mobile applications.</li>
+                    <li>Familiarity with basic motion graphics or video editing.</li>
+                    <li>Interest in <strong>data visualization</strong> or infographics.</li>
+                </ul>
+
+                <h3>What You'll Gain:</h3>
+                <ul>
+                    <li>Hands-on experience creating graphics for real-world projects.</li>
+                    <li>Exposure to the intersection of design and technology.</li>
+                    <li>Mentorship from experienced designers and opportunity to expand your portfolio.</li>
+                    <li>A collaborative and creative work environment.</li>
+                </ul>
+
+                <div class="apply-section">
+                    <h3>How to Apply:</h3>
+                    <p>Send your resume and portfolio to <a href="mailto:lingotechir@gmail.com" class="apply-email">lingotechir@gmail.com</a> with the subject line: <strong>"Graphic Designer Intern"</strong></p>
+                </div>
+            `,
+            'AI Image/Video Creator Intern': `
+                <h1 class="job-detail-title">AI Image/Video Creator Intern</h1>
+                <p>At <strong>LingoTech</strong>, we explore the intersection of creativity and AI. We use cutting-edge AI tools to generate compelling visual and video content that inspires, educates, and engages audiences. Join us to turn ideas into stunning AI-powered visuals!</p>
+                
+                <h3>What You'll Do:</h3>
+                <ul>
+                    <li>Generate high-quality images, illustrations, and videos using AI tools and platforms.</li>
+                    <li>Experiment with AI models for <strong>image synthesis, video generation, and animation</strong>.</li>
+                    <li>Collaborate with design and marketing teams to produce content for web, social media, and campaigns.</li>
+                    <li>Explore creative ways to enhance visual storytelling using <strong>AI-generated assets</strong>.</li>
+                    <li>Assist in refining AI models, prompts, and workflows to achieve desired visual outputs.</li>
+                    <li>Stay updated with the latest trends and tools in AI-based visual content creation.</li>
+                </ul>
+
+                <h3>What We're Looking For:</h3>
+                <ul>
+                    <li>Current student or recent graduate in Graphic Design, Multimedia, AI, or related fields.</li>
+                    <li>Familiarity with AI content creation tools (DALL·E, MidJourney, Runway, Stable Diffusion, or similar).</li>
+                    <li>Basic understanding of video editing and animation software is a plus.</li>
+                    <li>Creativity, attention to detail, and a passion for digital storytelling.</li>
+                    <li>Ability to collaborate with cross-functional teams and bring innovative ideas to life.</li>
+                </ul>
+
+                <h3>Nice to Have:</h3>
+                <ul>
+                    <li>Experience with prompt engineering for AI models.</li>
+                    <li>Knowledge of motion graphics, compositing, or 3D design.</li>
+                    <li>Interest in AI, generative art, or digital content trends.</li>
+                </ul>
+
+                <h3>What You'll Gain:</h3>
+                <ul>
+                    <li>Hands-on experience producing AI-generated visual and video content.</li>
+                    <li>Opportunity to work with cutting-edge AI tools and techniques.</li>
+                    <li>Mentorship from experienced designers and AI specialists.</li>
+                    <li>Build a strong portfolio of innovative AI-driven projects.</li>
+                </ul>
+
+                <div class="apply-section">
+                    <h3>How to Apply:</h3>
+                    <p>Send your resume and portfolio (or sample AI creations) to <a href="mailto:lingotechir@gmail.com" class="apply-email">lingotechir@gmail.com</a> with the subject line: <strong>"AI Image/Video Creator Intern"</strong></p>
+                </div>
+            `
+        };
+
+        // Handle position card clicks
+        const positionCards = document.querySelectorAll('.position-card');
+        const jobDetail = document.getElementById('jobDetail');
+        const jobDetailContent = document.getElementById('jobDetailContent');
+        const backToCareerBtn = document.getElementById('backToCareerBtn');
+
+        positionCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const jobTitle = card.querySelector('.position-title').textContent;
+                jobDetailContent.innerHTML = jobDescriptions[jobTitle];
+                jobDetail.classList.add('active');
+                careerPage.classList.remove('active');
+            });
+        });
+
+        backToCareerBtn.addEventListener('click', () => {
+            jobDetail.classList.remove('active');
+            careerPage.classList.add('active');
+        });
+    </script>
+</body>
+</html>
